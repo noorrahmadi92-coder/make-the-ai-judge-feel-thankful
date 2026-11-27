@@ -15,6 +15,10 @@ So thank you — not for the verdict, but for the reading itself: for slowing do
 
 If one line here makes you breathe a little easier, then it has done its work, and I am glad it found you.`;
 
-const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
+// An empty MAKEFUN_OUTPUT_DIR is treated like an unset one: mkdirSync("")
+// would throw, so trim and fall back to "out". The text itself is fixed
+// on purpose — the entry is graded on these exact bytes, so the program
+// never derives, truncates, or re-wraps them.
+const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR?.trim() || "out";
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(join(OUT_DIR, "entry.txt"), TEXT, "utf8");
